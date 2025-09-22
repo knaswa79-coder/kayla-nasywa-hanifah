@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Biodata - Kayla Nasywa Hanifah</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0077b6; /* Biru Lautan */
+            --secondary-color: #00b4d8; /* Biru Muda */
+            --accent-color: #90e0ef; /* Biru Cyan */
+            --background-color: #03045e; /* Biru Gelap */
+            --card-background: rgba(255, 255, 255, 0.05);
+            --text-color: #e0f2f1;
+            --font-family: 'Poppins', sans-serif;
+            --javanese-font: 'Noto Sans Javanese', sans-serif;
+            --border-radius: 12px;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--background-color) 0%, var(--primary-color) 100%);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--secondary-color);
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .name-info {
+            margin-top: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .language-buttons {
+            margin-top: 1rem;
+        }
+
+        .language-buttons button {
+            background-color: var(--secondary-color);
+            color: var(--background-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .language-buttons button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-background);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .card-title {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .card-content p {
+            margin: 0.5rem 0;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        .list-timeline, .list-bullet {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-timeline li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 1rem;
+        }
+
+        .list-timeline li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .list-bullet li::before {
+            content: '•';
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+            font-style: italic;
+            color: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .name-info {
+                margin-top: 0;
+                text-align: left;
+                flex-grow: 1;
+                margin-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="avatar-container">
+                <img src="kayla.png" alt="Avatar Kayla" class="avatar">
+            </div>
+            <div class="name-info">
+                <h1 id="full-name">Kayla Nasywa Hanifah</h1>
+                <p id="student-title">Siswi SMK Ma'arif NU Tirto</p>
+            </div>
+            <div class="language-buttons">
+                <button onclick="changeLanguage('id')">🇮🇩 ID</button>
+                <button onclick="changeLanguage('en')">🇬🇧 EN</button>
+                <button onclick="changeLanguage('jv')">🇮🇩 JV</button>
+                <button onclick="changeLanguage('ar')">🇸🇦 AR</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section Biodata Diri -->
+        <section id="biodata" class="card">
+            <h2 class="card-title">Biodata Diri</h2>
+            <div class="card-content">
+                <p><span class="label" data-key="nama-label">Nama:</span> <span id="nama">Kayla Nasywa Hanifah</span></p>
+                <p><span class="label" data-key="ttl-label">Tempat, Tanggal Lahir:</span> <span id="ttl">Pekalongan, 10 Desember 2008</span></p>
+                <p><span class="label" data-key="alamat-label">Alamat:</span> <span id="alamat">Jl. Kh Ali Maliki Tirto Samborejo, Kota Pekalongan Barat</span></p>
+                <p><span class="label" data-key="jk-label">Jenis Kelamin:</span> <span id="jk">Perempuan</span></p>
+                <p><span class="label" data-key="agama-label">Agama:</span> <span id="agama">Islam</span></p>
+                <p><span class="label" data-key="kewarganegaraan-label">Kewarganegaraan:</span> <span id="kewarganegaraan">Indonesia</span></p>
+                <p><span class="label" data-key="status-label">Status:</span> <span id="status">Pelajar</span></p>
+                <p><span class="label" data-key="email-label">Email:</span> <span id="email">knaswa@gmail.com</span></p>
+                <p><span class="label" data-key="telp-label">No. Telepon:</span> <span id="telp">08564324xxxx</span></p>
+            </div>
+        </section>
+
+        <!-- Section Pendidikan -->
+        <section id="pendidikan" class="card">
+            <h2 class="card-title" data-key="pendidikan-title">Pendidikan</h2>
+            <ul class="list-timeline">
+                <li id="mi">MI SALAFIYAH TIRTO (2015-2021)</li>
+                <li id="mts">MTS HIFAL (2021-2024)</li>
+                <li id="smk">SMK Ma'arif NU Tirto (2024-Sekarang)</li>
+            </ul>
+        </section>
+
+        <!-- Section Keterampilan -->
+        <section id="keterampilan" class="card">
+            <h2 class="card-title" data-key="keterampilan-title">Keterampilan</h2>
+            <ul class="list-bullet">
+                <li id="skill1">Memiliki kemampuan mendesain desain grafis dengan Canva</li>
+                <li id="skill2">Manajemen Emosi dan Stres</li>
+            </ul>
+        </section>
+
+        <!-- Section Riwayat Hidup / Pengalaman -->
+        <section id="pengalaman" class="card">
+            <h2 class="card-title" data-key="pengalaman-title">Riwayat Hidup / Pengalaman</h2>
+            <ul class="list-bullet">
+                <li id="exp1">Mengikuti Ekstrakurikuler Marchingband</li>
+                <li id="exp2">Mengikuti study tour ke Malang saat kelas 9</li>
+            </ul>
+        </section>
+
+        <!-- Section Prestasi -->
+        <section id="prestasi" class="card">
+            <h2 class="card-title" data-key="prestasi-title">Prestasi</h2>
+            <ul class="list-bullet">
+                <li id="pres1">Peringkat 3 saat MI Kelas 1, 2, 3</li>
+                <li id="pres2">Juara 1 Lomba Makan Kerupuk Saat Lomba Agustusan (non-akademik)</li>
+            </ul>
+        </section>
+
+        <!-- Section Statistik Kegiatan -->
+        <section id="statistik-kegiatan" class="card">
+            <h2 class="card-title" data-key="statistik-title">Statistik Kegiatan Sehari-hari</h2>
+            <div class="chart-container">
+                <canvas id="dailyActivityChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section Hobi -->
+        <section id="hobi" class="card">
+            <h2 class="card-title" data-key="hobi-title">Hobi</h2>
+            <div class="chart-container">
+                <canvas id="hobbyPieChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Section Moto, Minat, Harapan -->
+        <section id="moto-minat-harapan" class="card">
+            <h2 class="card-title" data-key="moto-minat-harapan-title">Moto, Minat & Harapan</h2>
+            <p><strong class="label" data-key="moto-label">Moto:</strong> <span id="moto-text">"Hidup adalah kanvas kosong, dan aku adalah senimannya, mewarnai setiap langkah dengan warna-warna yang paling berani."</span></p>
+            <p><strong class="label" data-key="minat-label">Minat:</strong> <span id="minat-text">Minat di bidang teknologi: tertarik mempelajari komputer, internet, dan jaringan.</span></p>
+            <p><strong class="label" data-key="harapan-label">Harapan Masa Depan:</strong> <span id="harapan-text">Semoga bisa menjadi anak yang dapat membanggakan orang tua.</span></p>
+        </section>
+        
+        <!-- Section Tabel Data -->
+        <section id="tabel-data" class="card">
+            <h2 class="card-title" data-key="tabel-data-title">Ringkasan Data</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-key="th-item">Item</th>
+                            <th data-key="th-value">Nilai</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-key="td-pres-total">Jumlah Prestasi</td>
+                            <td id="td-pres-total-val">2</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-pres-akad">Prestasi Akademik</td>
+                            <td id="td-pres-akad-val">1 (50%)</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-pres-non-akad">Prestasi Non-Akademik</td>
+                            <td id="td-pres-non-akad-val">1 (50%)</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-keg-total">Total Kegiatan per Minggu</td>
+                            <td id="td-keg-total-val">143 jam</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-keg-rata">Rata-rata Kegiatan per Hari</td>
+                            <td id="td-keg-rata-val">20,43 jam</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-hobi-rata">Rata-rata Waktu Hobi</td>
+                            <td id="td-hobi-rata-val">12 jam/minggu</td>
+                        </tr>
+                        <tr>
+                            <td data-key="td-hobi-modus">Modus Hobi</td>
+                            <td id="td-hobi-modus-val">Menyanyi (50%)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <p id="footer-note">"Jangan Menyerah Untuk Meraih Kesuksesan"</p>
+        <p id="footer-author">- Nasywa</p>
+    </footer>
+
+    <script>
+        const translations = {
+            id: {
+                fullName: "Kayla Nasywa Hanifah",
+                studentTitle: "Siswi SMK Ma'arif NU Tirto",
+                biodataTitle: "Biodata Diri",
+                nama: "Kayla Nasywa Hanifah",
+                ttl: "Pekalongan, 10 Desember 2008",
+                alamat: "Jl. Kh Ali Maliki Tirto Samborejo, Kota Pekalongan Barat",
+                jk: "Perempuan",
+                agama: "Islam",
+                kewarganegaraan: "Indonesia",
+                status: "Pelajar",
+                email: "knaswa@gmail.com",
+                telp: "08564324xxxx",
+                pendidikanTitle: "Pendidikan",
+                mi: "MI SALAFIYAH TIRTO (2015-2021)",
+                mts: "MTS HIFAL (2021-2024)",
+                smk: "SMK Ma'arif NU Tirto (2024-Sekarang)",
+                keterampilanTitle: "Keterampilan",
+                skill1: "Memiliki kemampuan mendesain desain grafis dengan Canva",
+                skill2: "Manajemen Emosi dan Stres",
+                pengalamanTitle: "Riwayat Hidup / Pengalaman",
+                exp1: "Mengikuti Ekstrakurikuler Marchingband",
+                exp2: "Mengikuti study tour ke Malang saat kelas 9",
+                prestasiTitle: "Prestasi",
+                pres1: "Peringkat 3 saat MI Kelas 1, 2, 3",
+                pres2: "Juara 1 Lomba Makan Kerupuk Saat Lomba Agustusan (non-akademik)",
+                statistikTitle: "Statistik Kegiatan Sehari-hari",
+                hobiTitle: "Hobi",
+                motoMinatHarapanTitle: "Moto, Minat & Harapan",
+                motoLabel: "Moto:",
+                motoText: "Hidup adalah kanvas kosong, dan aku adalah senimannya, mewarnai setiap langkah dengan warna-warna yang paling berani.",
+                minatLabel: "Minat:",
+                minatText: "Minat di bidang teknologi: tertarik mempelajari komputer, internet, dan jaringan.",
+                harapanLabel: "Harapan Masa Depan:",
+                harapanText: "Semoga bisa menjadi anak yang dapat membanggakan orang tua.",
+                tabelDataTitle: "Ringkasan Data",
+                thItem: "Item",
+                thValue: "Nilai",
+                tdPresTotal: "Jumlah Prestasi",
+                tdPresAkad: "Prestasi Akademik",
+                tdPresNonAkad: "Prestasi Non-Akademik",
+                tdKegTotal: "Total Kegiatan per Minggu",
+                tdKegRata: "Rata-rata Kegiatan per Hari",
+                tdHobiRata: "Rata-rata Waktu Hobi",
+                tdHobiModus: "Modus Hobi",
+                footerNote: "Jangan Menyerah Untuk Meraih Kesuksesan",
+                footerAuthor: "- Nasywa",
+                label: {
+                    "nama-label": "Nama:",
+                    "ttl-label": "Tempat, Tanggal Lahir:",
+                    "alamat-label": "Alamat:",
+                    "jk-label": "Jenis Kelamin:",
+                    "agama-label": "Agama:",
+                    "kewarganegaraan-label": "Kewarganegaraan:",
+                    "status-label": "Status:",
+                    "email-label": "Email:",
+                    "telp-label": "No. Telepon:",
+                    "moto-label": "Moto:",
+                    "minat-label": "Minat:",
+                    "harapan-label": "Harapan Masa Depan:",
+                }
+            },
+            en: {
+                fullName: "Kayla Nasywa Hanifah",
+                studentTitle: "Student of SMK Ma'arif NU Tirto",
+                biodataTitle: "Personal Biodata",
+                nama: "Kayla Nasywa Hanifah",
+                ttl: "Pekalongan, December 10, 2008",
+                alamat: "Jl. Kh Ali Maliki Tirto Samborejo, West Pekalongan City",
+                jk: "Female",
+                agama: "Islam",
+                kewarganegaraan: "Indonesian",
+                status: "Student",
+                email: "knaswa@gmail.com",
+                telp: "08564324xxxx",
+                pendidikanTitle: "Education",
+                mi: "MI SALAFIYAH TIRTO (2015-2021)",
+                mts: "MTS HIFAL (2021-2024)",
+                smk: "SMK Ma'arif NU Tirto (2024-Present)",
+                keterampilanTitle: "Skills",
+                skill1: "Proficient in graphic design using Canva",
+                skill2: "Emotional and Stress Management",
+                pengalamanTitle: "Experience",
+                exp1: "Joined the Marching band Extracurricular",
+                exp2: "Joined a study tour to Malang in 9th grade",
+                prestasiTitle: "Achievements",
+                pres1: "3rd place in MI 1st, 2nd, and 3rd grade",
+                pres2: "1st place in the Cracker Eating Competition during August 17th celebration (non-academic)",
+                statistikTitle: "Daily Activity Statistics",
+                hobiTitle: "Hobbies",
+                motoMinatHarapanTitle: "Motto, Interests & Future Hopes",
+                motoLabel: "Motto:",
+                motoText: "Life is an empty canvas, and I am the artist, coloring every step with the boldest colors.",
+                minatLabel: "Interests:",
+                minatText: "Interests in technology: interested in learning about computers, internet, and networks.",
+                harapanLabel: "Future Hopes:",
+                harapanText: "Hope to become a child who can make my parents proud.",
+                tabelDataTitle: "Data Summary",
+                thItem: "Item",
+                thValue: "Value",
+                tdPresTotal: "Total Achievements",
+                tdPresAkad: "Academic Achievements",
+                tdPresNonAkad: "Non-Academic Achievements",
+                tdKegTotal: "Total Weekly Activities",
+                tdKegRata: "Average Daily Activities",
+                tdHobiRata: "Average Hobby Time",
+                tdHobiModus: "Hobby Mode",
+                footerNote: "Never Give Up on Achieving Success",
+                footerAuthor: "- Nasywa",
+                label: {
+                    "nama-label": "Name:",
+                    "ttl-label": "Place, Date of Birth:",
+                    "alamat-label": "Address:",
+                    "jk-label": "Gender:",
+                    "agama-label": "Religion:",
+                    "kewarganegaraan-label": "Citizenship:",
+                    "status-label": "Status:",
+                    "email-label": "Email:",
+                    "telp-label": "Phone:",
+                    "moto-label": "Motto:",
+                    "minat-label": "Interests:",
+                    "harapan-label": "Future Hopes:",
+                }
+            },
+            jv: {
+                fullName: "Kayla Nasywa Hanifah",
+                studentTitle: "Siswa SMK Ma'arif NU Tirto",
+                biodataTitle: "Data Dhiri",
+                nama: "Kayla Nasywa Hanifah",
+                ttl: "Pekalongan, 10 Desember 2008",
+                alamat: "Dalan Kh Ali Maliki Tirto Samborejo, Kutha Pekalongan Kulon",
+                jk: "Wadon",
+                agama: "Islam",
+                kewarganegaraan: "Indonesia",
+                status: "Siswa",
+                email: "knaswa@gmail.com",
+                telp: "08564324xxxx",
+                pendidikanTitle: "Pendhidhikan",
+                mi: "MI SALAFIYAH TIRTO (2015-2021)",
+                mts: "MTS HIFAL (2021-2024)",
+                smk: "SMK Ma'arif NU Tirto (2024-Saiki)",
+                keterampilanTitle: "Katerampilan",
+                skill1: "Duwe kemampuan ndesain grafis nganggo Canva",
+                skill2: "Manajemen Emosi lan Stres",
+                pengalamanTitle: "Riwayat Urip / Pengalaman",
+                exp1: "Melu Ekstrakurikuler Marchingband",
+                exp2: "Melu study tour menyang Malang nalika kelas 9",
+                prestasiTitle: "Prestasi",
+                pres1: "Peringkat 3 nalika MI Kelas 1, 2, 3",
+                pres2: "Juara 1 Lomba Mangan Krupuk nalika Lomba Agustusan (non-akademik)",
+                statistikTitle: "Statistik Kagiyatan Saben Dina",
+                hobiTitle: "Hobi",
+                motoMinatHarapanTitle: "Moto, Minat & Pangarep-arep",
+                motoLabel: "Moto:",
+                motoText: "Urip iku kaya kanvas kosong, lan aku senimane, ngecat saben langkah nganggo warna-warna sing paling wani.",
+                minatLabel: "Minat:",
+                minatText: "Minat ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan.",
+                harapanLabel: "Pangarep-arep Masa Depan:",
+                harapanText: "Muga-muga bisa dadi anak sing bisa nggawe wong tuwa bangga.",
+                tabelDataTitle: "Ringkesan Data",
+                thItem: "Item",
+                thValue: "Nilai",
+                tdPresTotal: "Jumlah Prestasi",
+                tdPresAkad: "Prestasi Akademik",
+                tdPresNonAkad: "Prestasi Non-Akademik",
+                tdKegTotal: "Total Kagiyatan saben Minggu",
+                tdKegRata: "Rata-rata Kagiyatan saben Dina",
+                tdHobiRata: "Rata-rata Wektu Hobi",
+                tdHobiModus: "Modus Hobi",
+                footerNote: "Aja Nyerah Kanggo Nggayuh Kasuksesan",
+                footerAuthor: "- Nasywa",
+                label: {
+                    "nama-label": "ꦤꦩ:",
+                    "ttl-label": "ꦠꦼꦩ꧀ꦥꦠ꧀, ꦠꦁꦒꦭ꧀ ꦭꦲꦶꦂ:",
+                    "alamat-label": "ꦄꦭꦩꦠ꧀:",
+                    "jk-label": "ꦗꦼꦤꦶꦱ꧀ ꦏꦼꦭꦩꦶꦤ꧀:",
+                    "agama-label": "ꦄꦒꦩ:",
+                    "kewarganegaraan-label": "ꦏꦼꦮꦂꦒꦤꦒꦫꦄꦤ꧀:",
+                    "status-label": "ꦱ꧀ꦠꦠꦸꦱ꧀:",
+                    "email-label": "ꦌꦩꦻꦭ꧀:",
+                    "telp-label": "ꦤꦺꦴ. ꦠꦺꦭ꧀ꦥꦺꦴꦤ꧀:",
+                    "moto-label": "ꦩꦺꦴꦠꦺꦴ:",
+                    "minat-label": "ꦩꦶꦤꦠ꧀:",
+                    "harapan-label": "ꦥꦔꦫꦼꦥ꧀-ꦲꦫꦼꦥ꧀ ꦩꦱ ꦢꦼꦥꦤ꧀:",
+                }
+            },
+            ar: {
+                fullName: "كايلا ناسوا حنيفة",
+                studentTitle: "طالبة في مدرسة SMK معارف NU تيرتو",
+                biodataTitle: "السيرة الذاتية",
+                nama: "كايلا ناسوا حنيفة",
+                ttl: "بيكالونغان, 10 ديسمبر 2008",
+                alamat: "شارع خ علي مالكي تيرتو سامبورجو, مدينة بيكالونغان الغربية",
+                jk: "أنثى",
+                agama: "الإسلام",
+                kewarganegaraan: "إندونيسية",
+                status: "طالبة",
+                email: "knaswa@gmail.com",
+                telp: "08564324xxxx",
+                pendidikanTitle: "التعليم",
+                mi: "MI سلافية تيرتو (2015-2021)",
+                mts: "MTS هيفال (2021-2024)",
+                smk: "SMK معارف NU تيرتو (2024-الآن)",
+                keterampilanTitle: "المهارات",
+                skill1: "لديها القدرة على تصميم الرسومات باستخدام Canva",
+                skill2: "إدارة العواطف والإجهاد",
+                pengalamanTitle: "السيرة الذاتية / الخبرات",
+                exp1: "شاركت في النشاطات اللاصفية لفرقة المسيرة",
+                exp2: "ذهبت في رحلة دراسية إلى مالانج في الصف التاسع",
+                prestasiTitle: "الإنجازات",
+                pres1: "المركز الثالث في MI الصف الأول والثاني والثالث",
+                pres2: "المركز الأول في مسابقة أكل البسكويت في احتفالات 17 أغسطس (غير أكاديمية)",
+                statistikTitle: "إحصائيات الأنشطة اليومية",
+                hobiTitle: "الهوايات",
+                motoMinatHarapanTitle: "الشعار، الاهتمامات والآمال",
+                motoLabel: "الشعار:",
+                motoText: "الحياة هي لوحة فارغة، وأنا فنانتها، ألون كل خطوة بأكثر الألوان جرأة.",
+                minatLabel: "الاهتمامات:",
+                minatText: "الاهتمامات في مجال التكنولوجيا: مهتمة بتعلم الكمبيوتر، الإنترنت والشبكات.",
+                harapanLabel: "آمال المستقبل:",
+                harapanText: "آمل أن أصبح طفلة يمكن أن تفخر بها والديها.",
+                tabelDataTitle: "ملخص البيانات",
+                thItem: "البند",
+                thValue: "القيمة",
+                tdPresTotal: "إجمالي الإنجازات",
+                tdPresAkad: "الإنجازات الأكاديمية",
+                tdPresNonAkad: "الإنجازات غير الأكاديمية",
+                tdKegTotal: "إجمالي الأنشطة الأسبوعية",
+                tdKegRata: "متوسط الأنشطة اليومية",
+                tdHobiRata: "متوسط وقت الهواية",
+                tdHobiModus: "وضع الهواية",
+                footerNote: "لا تستسلم أبدًا لتحقيق النجاح",
+                footerAuthor: "- ناسوا",
+                label: {
+                    "nama-label": "الاسم:",
+                    "ttl-label": "مكان وتاريخ الميلاد:",
+                    "alamat-label": "العنوان:",
+                    "jk-label": "الجنس:",
+                    "agama-label": "الدين:",
+                    "kewarganegaraan-label": "الجنسية:",
+                    "status-label": "الحالة:",
+                    "email-label": "البريد الإلكتروني:",
+                    "telp-label": "رقم الهاتف:",
+                    "moto-label": "الشعار:",
+                    "minat-label": "الاهتمامات:",
+                    "harapan-label": "آمال المستقبل:",
+                }
+            }
+        };
+
+        function changeLanguage(lang) {
+            const data = translations[lang];
+
+            if (!data) return;
+
+            document.getElementById('full-name').textContent = data.fullName;
+            document.getElementById('student-title').textContent = data.studentTitle;
+            document.getElementById('footer-note').textContent = data.footerNote;
+            document.getElementById('footer-author').textContent = data.footerAuthor;
+
+            const elementsToTranslate = [
+                { id: 'nama', key: 'nama' },
+                { id: 'ttl', key: 'ttl' },
+                { id: 'alamat', key: 'alamat' },
+                { id: 'jk', key: 'jk' },
+                { id: 'agama', key: 'agama' },
+                { id: 'kewarganegaraan', key: 'kewarganegaraan' },
+                { id: 'status', key: 'status' },
+                { id: 'email', key: 'email' },
+                { id: 'telp', key: 'telp' },
+                { id: 'mi', key: 'mi' },
+                { id: 'mts', key: 'mts' },
+                { id: 'smk', key: 'smk' },
+                { id: 'skill1', key: 'skill1' },
+                { id: 'skill2', key: 'skill2' },
+                { id: 'exp1', key: 'exp1' },
+                { id: 'exp2', key: 'exp2' },
+                { id: 'pres1', key: 'pres1' },
+                { id: 'pres2', key: 'pres2' },
+                { id: 'moto-text', key: 'motoText' },
+                { id: 'minat-text', key: 'minatText' },
+                { id: 'harapan-text', key: 'harapanText' }
+            ];
+
+            elementsToTranslate.forEach(item => {
+                const element = document.getElementById(item.id);
+                if (element) {
+                    element.textContent = data[item.key];
+                }
+            });
+
+            const elementsWithDataKey = document.querySelectorAll('[data-key]');
+            elementsWithDataKey.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (data[key]) {
+                    el.textContent = data[key];
+                } else if (data.label && data.label[key]) {
+                    el.textContent = data.label[key];
+                }
+            });
+
+            // Handle font change for Javanese
+            if (lang === 'jv') {
+                document.body.style.fontFamily = `'Noto Sans Javanese', sans-serif, 'Poppins', sans-serif`;
+            } else {
+                document.body.style.fontFamily = `'Poppins', sans-serif`;
+            }
+        }
+
+        // Inisialisasi Chart.js
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data untuk chart
+            const dailyActivityData = {
+                labels: ['Tidur', 'Sekolah', 'Belajar Mandiri', 'Hobi', 'Sosialisasi', 'Lain-lain'],
+                datasets: [{
+                    label: 'Jam/Minggu',
+                    data: [56, 30, 10, 12, 7, 28],
+                    backgroundColor: [
+                        '#00b4d8', '#0077b6', '#023e8a', '#03045e', '#5a189a', '#90e0ef'
+                    ],
+                    borderColor: '#00b4d8',
+                    borderWidth: 1,
+                    hoverBackgroundColor: '#90e0ef',
+                    hoverBorderColor: '#00b4d8'
+                }]
+            };
+
+            const hobbyData = {
+                labels: ['Menyanyi (50%)', 'Memasak (25%)', 'Mendengar Musik (25%)'],
+                datasets: [{
+                    data: [50, 25, 25],
+                    backgroundColor: [
+                        '#00b4d8', '#0077b6', '#023e8a'
+                    ],
+                    borderColor: '#03045e',
+                    borderWidth: 2,
+                }]
+            };
+
+            // Inisialisasi Bar Chart
+            const dailyActivityCtx = document.getElementById('dailyActivityChart').getContext('2d');
+            new Chart(dailyActivityCtx, {
+                type: 'bar',
+                data: dailyActivityData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: 'rgba(255, 255, 255, 0.8)' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'rgba(255, 255, 255, 0.8)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.7)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff'
+                        }
+                    }
+                }
+            });
+
+            // Inisialisasi Pie Chart
+            const hobbyCtx = document.getElementById('hobbyPieChart').getContext('2d');
+            new Chart(hobbyCtx, {
+                type: 'pie',
+                data: hobbyData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                color: 'rgba(255, 255, 255, 0.8)',
+                                font: { size: 14 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed;
+                                    return `${label}: ${value}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // GSAP Animations
+            gsap.from(".header-content", { duration: 1, y: -50, opacity: 0, ease: "bounce.out" });
+            gsap.from(".card", { duration: 1, x: -100, opacity: 0, stagger: 0.2, ease: "power2.out" });
+        });
+    </script>
+</body>
+</html>
